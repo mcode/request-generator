@@ -16,7 +16,7 @@ import { logout } from '../../util/auth';
 
 const Home = props => {
   const classes = useStyles();
-  const { client, token } = props;
+  const { token } = props;
   const patientButton = 'Select a Patient';
   const taskButton = 'View Tasks';
   const settingsButton = 'Settings';

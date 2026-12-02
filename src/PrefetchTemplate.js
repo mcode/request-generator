@@ -1,3 +1,5 @@
+import { headerDefinitions } from './util/data';
+
 // Prefetch Template Source:
 // https://build.fhir.org/ig/HL7/davinci-crd/hooks.html#prefetch
 export class PrefetchTemplate {

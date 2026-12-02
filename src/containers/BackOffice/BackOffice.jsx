@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useContext } from 'react';
+import { memo, useEffect } from 'react';
 import BusinessIcon from '@mui/icons-material/Business';
 import AccountBoxIcon from '@mui/icons-material/AccountBox';
 import Box from '@mui/material/Box';

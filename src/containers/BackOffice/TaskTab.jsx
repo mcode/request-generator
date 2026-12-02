@@ -1,4 +1,3 @@
-import React from 'react';
 import { useContext, useState, useEffect } from 'react';
 
 import { Button, Box, Container, Grid, IconButton } from '@mui/material';
@@ -38,7 +37,7 @@ const TaskTab = props => {
     prefetchCompleted: false,
     medicationRequests: {}
   });
-  const classes = useStyles();
+  useStyles();
 
   const getPatients = () => {
     if (globalState.patientFhirQuery) {
@@ -104,6 +103,13 @@ const TaskTab = props => {
     }));
   };
 
+  const patientListError = state.patientList instanceof Error;
+  const renderError = () => (
+    <span className="patient-error">
+      Encountered Error: Try Refreshing The Client <br /> {state.patientList.message}{' '}
+    </span>
+  );
+
   return (
     <Container maxWidth="lg">
       <Grid container spacing={2} padding={2}>
@@ -136,10 +142,10 @@ const TaskTab = props => {
               )}
             </AccordionSummary>
             <AccordionDetails>
-              {state.patientList.length > 0 && state.expanded && (
+              {state.expanded && (patientListError || state.patientList.length > 0) && (
                 <div>
                   <Box>
-                    {state.patientList instanceof Error ? (
+                    {patientListError ? (
                       renderError()
                     ) : (
                       <PatientSearchBar

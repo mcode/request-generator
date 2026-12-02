@@ -1,6 +1,6 @@
-import React, { useState, useEffect, useContext } from 'react';
+import React, { useState, useEffect } from 'react';
 
-import { Box, Tab, Tabs, Button } from '@mui/material';
+import { Box, Tab, Tabs } from '@mui/material';
 import { Container } from '@mui/system';
 import SettingsSection from '../../components/RequestDashboard/SettingsSection';
 import { SettingsContext } from '../ContextProvider/SettingsProvider';
@@ -15,8 +15,8 @@ function a11yProps(index) {
 
 export default function Dashboard(props) {
   const { client, token } = props;
-  const [headerStyle, setHeaderStyle] = useState(undefined);
-  const [globalState, dispatch, updateSetting, readSettings] = React.useContext(SettingsContext);
+  const [, setHeaderStyle] = useState(undefined);
+  const [globalState, , , readSettings] = React.useContext(SettingsContext);
   console.log('global state patient -- > ', globalState.patient);
 
   useEffect(() => {
