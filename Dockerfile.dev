@@ -5,8 +5,7 @@ ARG VITE_URL
 ENV VITE_URL=$VITE_URL
 
 COPY --chown=node:node . .
-RUN apk upgrade --no-cache zlib \
-    && npm install --global npm@11.21.2 \
+RUN npm install --global npm@11.21.2 \
     && npm install
 EXPOSE 3000
 EXPOSE 3001
