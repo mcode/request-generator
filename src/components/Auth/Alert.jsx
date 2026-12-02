@@ -1,4 +1,3 @@
-import React from 'react';
 import { Snackbar } from '@mui/material';
 import { Alert as MuiAlert } from '@mui/material';
 import PropTypes from 'prop-types';

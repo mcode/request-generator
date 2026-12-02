@@ -133,7 +133,7 @@ const SettingsSection = props => {
   };
 
   const clearResource =
-    ({}, type) =>
+    (_settings, type) =>
     async () => {
       // Delete all resources of type type
       return await clearResourceWithParams(type, '');
@@ -231,9 +231,6 @@ const SettingsSection = props => {
 
     client
       .create(communication)
-      .then(result => {
-        //console.log(result);
-      })
       .catch(e => {
         console.log('Failed to add Communication to EHR');
         console.log(e);
@@ -424,7 +421,7 @@ const SettingsSection = props => {
                   const tocBundle = await pacioFhirClient.request(tocBundleUrl);
                   await parsePacioToc(tocBundle);
                 } catch (e) {
-                  console.log(`    Failed to fetch/process TOC bundle:`, e);
+                  console.log('    Failed to fetch/process TOC bundle:', e);
                 }
               } else {
                 console.log('    No DocumentReference with TOC bundle URL found');

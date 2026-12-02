@@ -1,4 +1,4 @@
-import React, { memo, useState, useEffect } from 'react';
+import { memo, useState, useEffect } from 'react';
 import { Paper } from '@mui/material';
 import FormElement from '../FormElement';
 import FormControlLabel from '@mui/material/FormControlLabel';

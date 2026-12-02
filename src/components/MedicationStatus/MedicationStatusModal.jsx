@@ -11,7 +11,7 @@ export const MedicationStatusModal = props => {
   const [spin, setSpin] = useState(false);
   const color = getStatusColor(medicationDispense?.status);
   const status = getStatusText(medicationDispense?.status);
-  const note = medicationDispense?.note ? medicationDispense?.note[0]?.text : "";
+  const note = medicationDispense?.note ? medicationDispense?.note[0]?.text : '';
 
   useEffect(() => {
     if (update) {
