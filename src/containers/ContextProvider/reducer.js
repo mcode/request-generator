@@ -23,7 +23,7 @@ const getNewStateWithoutCdsHookSetting = (state, settingId) => {
 
 const getNewStateWithNewCdsHookSetting = (state, settingId) => {
   const original = Object.entries(state.medicationRequestToRemsAdmins);
-  const indexOfSiblingToInsertBelow = original.findIndex(([key, _value]) => key === settingId);
+  const indexOfSiblingToInsertBelow = original.findIndex(([key]) => key === settingId);
   const firstHalf =
     indexOfSiblingToInsertBelow === 0
       ? [original[0]]

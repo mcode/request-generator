@@ -23,7 +23,7 @@ import DeleteIcon from '@mui/icons-material/Delete';
 import AddIcon from '@mui/icons-material/Add';
 
 import env from 'env-var';
-import FHIR from 'fhirclient';
+import FHIR from 'fhirclient/browser';
 
 import {
   headerDefinitions,
@@ -165,7 +165,7 @@ const SettingsSection = props => {
   };
 
   const clearResource =
-    ({}, type) =>
+    (_settings, type) =>
     async () => {
       // Delete all resources of type type
       return await clearResourceWithParams(type, '');
@@ -263,9 +263,6 @@ const SettingsSection = props => {
 
     client
       .create(communication)
-      .then(result => {
-        //console.log(result);
-      })
       .catch(e => {
         console.log('Failed to add Communication to EHR');
         console.log(e);
@@ -456,7 +453,7 @@ const SettingsSection = props => {
                   const tocBundle = await pacioFhirClient.request(tocBundleUrl);
                   await parsePacioToc(tocBundle);
                 } catch (e) {
-                  console.log(`    Failed to fetch/process TOC bundle:`, e);
+                  console.log('    Failed to fetch/process TOC bundle:', e);
                 }
               } else {
                 console.log('    No DocumentReference with TOC bundle URL found');

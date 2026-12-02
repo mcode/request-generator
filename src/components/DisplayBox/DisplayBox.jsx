@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './card-list.css';
-import { Button, Box, Card, CardActions, CardContent, Typography } from '@mui/material';
+import { Button, Box, Card, CardContent, Typography } from '@mui/material';
 import axios from 'axios';
 import ReactMarkdown from 'react-markdown';
 import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
@@ -16,14 +16,45 @@ import ListItem from '@mui/material/ListItem';
 import AddCircleOutlineRoundedIcon from '@mui/icons-material/AddCircleOutlineRounded';
 
 const DisplayBox = props => {
-  const [state, setState] = useState({ smartLink: '', response: {} });
+  const [prepared, setPrepared] = useState(null);
   const { isDemoCard, fhirAccessToken, ehrLaunch, patientId, client, response } = props;
 
   useEffect(() => {
-    if (response !== state.response) {
-      setState(prevState => ({ ...prevState, response: response }));
-    }
-  }, [response]);
+    if (!response?.cards) return;
+    let active = true;
+
+    const modifySmartLaunchUrls = card =>
+      Promise.all(
+        card.links.map(async link => {
+          if (isDemoCard || link.type !== 'smart') return link;
+          if (!fhirAccessToken && !ehrLaunch) return { ...link, error: true };
+
+          try {
+            const readyLink = await retrieveLaunchContext({ ...link }, patientId, client.state);
+            const params = new URL(readyLink.url, window.location.href).searchParams;
+            const launch = params.get('launch');
+            if (!launch || launch === 'null' || launch === 'undefined' || !params.get('iss')) {
+              return { ...link, error: true };
+            }
+            return readyLink;
+          } catch {
+            return { ...link, error: true };
+          }
+        })
+      );
+
+    Promise.all(
+      response.cards.map(async card =>
+        card.links ? { ...card, links: await modifySmartLaunchUrls(card) } : card
+      )
+    ).then(cards => {
+      if (active) setPrepared({ response, cards });
+    });
+
+    return () => {
+      active = false;
+    };
+  }, [response, client, patientId, fhirAccessToken, ehrLaunch, isDemoCard]);
 
   const supportedRequestType = resource => {
     let resourceType = resource.resourceType.toUpperCase();
@@ -130,42 +161,10 @@ const DisplayBox = props => {
     if (!isDemoCard) {
       e.preventDefault();
       if (link.error) {
-        // TODO: Create an error modal to display for SMART link that cannot be launched securely
         return;
       }
       window.open(link.url, '_blank');
     }
-  };
-
-  /**
-   * For SMART links, modify the link URLs as this component processes them according to two scenarios:
-   * 1 - Secured: Retrieve a launch context for the link and append a launch and iss parameter for use against secured endpoints
-   * 2 - Open: Append a fhirServiceUrl and patientId parameter to the link for use against open endpoints
-   * @param {*} card - Card object to process the links for
-   */
-  const modifySmartLaunchUrls = card => {
-    if (!isDemoCard) {
-      return card.links.map(link => {
-        let linkCopy = Object.assign({}, link);
-
-        if (link.type === 'smart' && (fhirAccessToken || ehrLaunch) && !state.smartLink) {
-          retrieveLaunchContext(linkCopy, patientId, client.state).then(result => {
-            linkCopy = result;
-            return linkCopy;
-          });
-        } else if (link.type === 'smart') {
-          if (link.url.indexOf('?') < 0) {
-            linkCopy.url += '?';
-          } else {
-            linkCopy.url += '&';
-          }
-          //linkCopy.url += `fhirServiceUrl=${this.props.fhirServerUrl}`;
-          //linkCopy.url += `&patientId=${this.props.patientId}`;
-        }
-        return linkCopy;
-      });
-    }
-    return undefined;
   };
 
   /**
@@ -226,8 +225,8 @@ const DisplayBox = props => {
     const renderedCards = [];
 
     // Iterate over each card in the cards array
-    if (state.response != null && state.response.cards != null) {
-      state.response.cards
+    if (response?.cards && prepared?.response === response) {
+      [...prepared.cards]
         .sort((b, a) => indicators[a.indicator] - indicators[b.indicator])
         .forEach((c, cardInd) => {
           const card = JSON.parse(JSON.stringify(c));
@@ -283,7 +282,6 @@ const DisplayBox = props => {
           // -- Links --
           let linksSection = [];
           if (card.links) {
-            card.links = modifySmartLaunchUrls(card) || card.links;
             card.links.map((link, ind) => {
               if (link.type === 'smart') {
                 linksSection.push(
@@ -300,6 +298,7 @@ const DisplayBox = props => {
                         marginBottom: '5px'
                       }}
                       className="myButton"
+                      disabled={Boolean(link.error)}
                       onClick={e => launchLink(e, link)}
                       endIcon={<ArrowForwardRoundedIcon />}
                     >
@@ -314,7 +313,6 @@ const DisplayBox = props => {
           let documentationSection = [];
           const pdfIcon = <PictureAsPdfIcon />;
           if (card.links) {
-            card.links = modifySmartLaunchUrls(card) || card.links;
             card.links.map((link, ind) => {
               if (link.type === 'absolute') {
                 documentationSection.push(
@@ -339,8 +337,6 @@ const DisplayBox = props => {
             });
           }
 
-          const cardSectionHeaderStyle = { marginBottom: '2px', color: 'black' };
-
           const builtCard = (
             <Card
               sx={{ alignItems: 'left', maxWidth: '560px', minWidth: '560px' }}
@@ -364,6 +360,11 @@ const DisplayBox = props => {
                       <div>
                         <Typography color="text.secondary">Required Forms</Typography>
                         <List className={'links-section'}>{linksSection}</List>
+                        {card.links.some(link => link.type === 'smart' && link.error) && (
+                          <Typography role="alert" color="error">
+                            Could not get launch context. Reload the page and sign in again.
+                          </Typography>
+                        )}
                       </div>
                     ) : (
                       <></>

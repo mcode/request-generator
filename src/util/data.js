@@ -202,6 +202,14 @@ const serviceEndpoints = {
 
 const medicationRequestToRemsAdmins = Object.freeze([
   {
+    rxnorm: 2671075,
+    display: 'Fabhalta 200 MG Oral Capsule',
+    endpoints: Object.entries(serviceEndpoints).map(([endpointType, path]) => ({
+      endpointType,
+      remsAdmin: `http://localhost:8090/${path}`
+    }))
+  },
+  {
     rxnorm: 2183126,
     ndc: '65597-407-20',
     display: 'Turalio 200 MG Oral Capsule',
