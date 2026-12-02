@@ -133,6 +133,7 @@ const SettingsSection = props => {
   };
 
   const clearResource =
+    // eslint-disable-next-line no-empty-pattern -- Keep the existing null and undefined argument rejection.
     ({}, type) =>
     async () => {
       // Delete all resources of type type
@@ -231,7 +232,7 @@ const SettingsSection = props => {
 
     client
       .create(communication)
-      .then(result => {
+      .then(_result => {
         //console.log(result);
       })
       .catch(e => {
@@ -424,7 +425,7 @@ const SettingsSection = props => {
                   const tocBundle = await pacioFhirClient.request(tocBundleUrl);
                   await parsePacioToc(tocBundle);
                 } catch (e) {
-                  console.log(`    Failed to fetch/process TOC bundle:`, e);
+                  console.log('    Failed to fetch/process TOC bundle:', e);
                 }
               } else {
                 console.log('    No DocumentReference with TOC bundle URL found');

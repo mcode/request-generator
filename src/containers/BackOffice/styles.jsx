@@ -50,7 +50,7 @@ export const StyledStack = styled(Stack)(
   })
 );
 
-export const GlossaryDiv = styled('div')(({ theme, isscrolled }) => ({
+export const GlossaryDiv = styled('div')(({ theme: _theme, isscrolled: _isscrolled }) => ({
   backgroundColor: 'white',
   zIndex: 1200,
   padding: '30px'

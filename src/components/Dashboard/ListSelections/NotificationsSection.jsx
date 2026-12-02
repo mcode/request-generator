@@ -1,4 +1,4 @@
-import React, { memo, useContext, useEffect, useState } from 'react';
+import { memo, useContext, useEffect, useState } from 'react';
 import useStyles from '../styles';
 import { SettingsContext } from '../../../containers/ContextProvider/SettingsProvider';
 import { EtasuStatusComponent } from '../../EtasuStatus/EtasuStatusComponent';

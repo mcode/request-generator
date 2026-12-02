@@ -14,7 +14,8 @@
     "semi": ["error", "always"],
     "quotes": ["error", "single", { "avoidEscape": true }],
     "no-empty-function": "warn",
-    "no-unused-vars": 1
+    "no-unused-vars": ["warn", { "argsIgnorePattern": "^_", "ignoreRestSiblings": true }],
+    "jsx-uses-vars": "error"
   },
   "env": {
     "browser": true,

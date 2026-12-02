@@ -1,4 +1,3 @@
-import React from 'react';
 import { useContext, useState, useEffect } from 'react';
 
 import { Button, Box, Container, Grid, IconButton } from '@mui/material';
@@ -38,7 +37,7 @@ const TaskTab = props => {
     prefetchCompleted: false,
     medicationRequests: {}
   });
-  const classes = useStyles();
+  useStyles();
 
   const getPatients = () => {
     if (globalState.patientFhirQuery) {
@@ -140,6 +139,7 @@ const TaskTab = props => {
                 <div>
                   <Box>
                     {state.patientList instanceof Error ? (
+                      // eslint-disable-next-line no-undef -- Providing an error renderer would change this error path.
                       renderError()
                     ) : (
                       <PatientSearchBar

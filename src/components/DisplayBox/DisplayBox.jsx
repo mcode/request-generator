@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import './card-list.css';
-import { Button, Box, Card, CardActions, CardContent, Typography } from '@mui/material';
+import { Button, Box, Card, CardContent, Typography } from '@mui/material';
 import axios from 'axios';
 import ReactMarkdown from 'react-markdown';
 import PictureAsPdfIcon from '@mui/icons-material/PictureAsPdf';
@@ -336,8 +336,6 @@ const DisplayBox = props => {
               }
             });
           }
-
-          const cardSectionHeaderStyle = { marginBottom: '2px', color: 'black' };
 
           const builtCard = (
             <Card

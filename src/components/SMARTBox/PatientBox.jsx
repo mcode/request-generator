@@ -52,8 +52,7 @@ const PatientBox = props => {
     updatePrefetchCallback,
     responseExpirationDays,
     request,
-    launchUrl,
-    showButtons
+    launchUrl
   } = props;
 
   const medicationColumns = [

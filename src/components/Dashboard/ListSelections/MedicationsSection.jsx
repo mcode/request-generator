@@ -1,5 +1,5 @@
 import { memo, useState, useEffect } from 'react';
-import { Paper, Typography } from '@mui/material';
+import { Paper } from '@mui/material';
 import useStyles from '../styles';
 import { MedicationStatus } from '../../MedicationStatus/MedicationStatus';
 
