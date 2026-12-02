@@ -296,8 +296,7 @@ const RequestBox = props => {
   const getAvailabilityResultLabel = result => {
     const requested = result.requestedProduct?.display || 'Requested product';
     const selected = result.selectedProduct?.display;
-    const product =
-      selected && selected !== requested ? `${requested} -> ${selected}` : requested;
+    const product = selected && selected !== requested ? `${requested} -> ${selected}` : requested;
 
     return `${result.pharmacy?.name}: ${product} - ${result.reasonCode}`;
   };
@@ -326,8 +325,7 @@ const RequestBox = props => {
       selectedProduct?.medicationRequestId ||
       productConfig?.medicationRequestId ||
       buildMedicationRequestIdFromTemplate(
-        selectedProduct?.medicationRequestIdTemplate ||
-          productConfig?.medicationRequestIdTemplate
+        selectedProduct?.medicationRequestIdTemplate || productConfig?.medicationRequestIdTemplate
       )
     );
   };
@@ -486,10 +484,10 @@ const RequestBox = props => {
    */
   const sendRx = async () => {
     // Use intermediary or direct based on toggle
-    const ncpdpEndpoint = globalState.usePharmacyIntermediary 
-      ? globalState.pharmacyIntermediaryUrl 
+    const ncpdpEndpoint = globalState.usePharmacyIntermediary
+      ? globalState.pharmacyIntermediaryUrl
       : getSelectedPharmacyScriptEndpoint();
-    
+
     console.log('Sending NewRx to: ' + ncpdpEndpoint);
     console.log('Getting case number');
     const requestForDispense = await getRequestForSelectedProduct();
@@ -611,10 +609,7 @@ const RequestBox = props => {
             <Button onClick={checkAvailability} disabled={disableCheckAvailability}>
               {ppaState.checking ? 'Checking Availability' : 'Check Availability'}
             </Button>
-            <Button
-              onClick={submitOrderSign}
-              disabled={disableSendToCRD}
-            >
+            <Button onClick={submitOrderSign} disabled={disableSendToCRD}>
               Sign Order
             </Button>
           </ButtonGroup>

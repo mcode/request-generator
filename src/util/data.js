@@ -50,7 +50,8 @@ const headerDefinitions = {
   pharmacyIntermediaryUrl: {
     type: 'input',
     display: 'Pharmacy Intermediary URL (NCPDP Endpoint)',
-    default: env.get('VITE_PHARMACY_INTERMEDIARY').asString() || 'http://localhost:3003/ncpdp/script'
+    default:
+      env.get('VITE_PHARMACY_INTERMEDIARY').asString() || 'http://localhost:3003/ncpdp/script'
   },
   alternativeTherapy: {
     display: 'Alternative Therapy Cards Allowed',
