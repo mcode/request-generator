@@ -221,10 +221,10 @@ const RequestBox = props => {
    */
   const sendRx = async () => {
     // Use intermediary or direct based on toggle
-    const ncpdpEndpoint = globalState.usePharmacyIntermediary 
-      ? globalState.pharmacyIntermediaryUrl 
+    const ncpdpEndpoint = globalState.usePharmacyIntermediary
+      ? globalState.pharmacyIntermediaryUrl
       : pimsUrl;
-    
+
     console.log('Sending NewRx to: ' + ncpdpEndpoint);
     console.log('Getting case number');
     const medication = createMedicationFromMedicationRequest(request);

@@ -132,12 +132,10 @@ const SettingsSection = props => {
     }
   };
 
-  const clearResource =
-    (_settings, type) =>
-    async () => {
-      // Delete all resources of type type
-      return await clearResourceWithParams(type, '');
-    };
+  const clearResource = (_settings, type) => async () => {
+    // Delete all resources of type type
+    return await clearResourceWithParams(type, '');
+  };
 
   const clearPatient =
     ({ patientOfInterest }) =>
@@ -229,12 +227,10 @@ const SettingsSection = props => {
     // add a communication notifying the practitioner that the resources were created
     const communication = createCommunication(patientId, userId, message);
 
-    client
-      .create(communication)
-      .catch(e => {
-        console.log('Failed to add Communication to EHR');
-        console.log(e);
-      });
+    client.create(communication).catch(e => {
+      console.log('Failed to add Communication to EHR');
+      console.log(e);
+    });
   };
 
   const parsePacioToc = async pacioToc => {
@@ -349,7 +345,9 @@ const SettingsSection = props => {
 
       try {
         const medicationRequestResult = await client.create(medicationRequest);
-        console.log(`    Added new MedicationRequest for ${medName} (ID: ${medicationRequestResult.id})`);
+        console.log(
+          `    Added new MedicationRequest for ${medName} (ID: ${medicationRequestResult.id})`
+        );
         addCommunication(
           patientId,
           `Added new MedicationRequest for ${medName} from transfer of care`
@@ -387,7 +385,7 @@ const SettingsSection = props => {
       const searchBundle = await pacioFhirClient.request(query);
 
       // ignore the first message, don't save old bundles
-      if (lastPacioTimestamp.current) {  
+      if (lastPacioTimestamp.current) {
         if (searchBundle?.entry && searchBundle.entry.length > 0) {
           console.log(`  Found ${searchBundle.entry.length} discharge notification(s)`);
 
@@ -439,7 +437,6 @@ const SettingsSection = props => {
         console.log(`  Server timestamp: ${serverTimestamp}`);
         lastPacioTimestamp.current = serverTimestamp;
       }
-      
     } catch (e) {
       console.log('Failed to poll PACIO notifications:', e);
     }
