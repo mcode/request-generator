@@ -1,12 +1,12 @@
+import { headerDefinitions } from './util/data';
+
 // Prefetch Template Source:
 // https://build.fhir.org/ig/HL7/davinci-crd/hooks.html#prefetch
 export class PrefetchTemplate {
   static generatePrefetchMap(settings = null) {
     // If no settings provided, use defaults from data.js
     const includePharmacy =
-      // eslint-disable-next-line no-undef -- Resolving this missing fallback binding would change default prefetch behavior.
       settings?.includePharmacyInPreFetch ?? headerDefinitions.includePharmacyInPreFetch.default;
-    // eslint-disable-next-line no-undef -- Resolving this missing fallback binding would change default prefetch behavior.
     const pharmacyId = settings?.pharmacyId ?? headerDefinitions.pharmacyId.default;
 
     const prefetchMap = new Map();

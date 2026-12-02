@@ -133,8 +133,7 @@ const SettingsSection = props => {
   };
 
   const clearResource =
-    // eslint-disable-next-line no-empty-pattern -- Keep the existing null and undefined argument rejection.
-    ({}, type) =>
+    (_settings, type) =>
     async () => {
       // Delete all resources of type type
       return await clearResourceWithParams(type, '');
@@ -232,9 +231,6 @@ const SettingsSection = props => {
 
     client
       .create(communication)
-      .then(_result => {
-        //console.log(result);
-      })
       .catch(e => {
         console.log('Failed to add Communication to EHR');
         console.log(e);

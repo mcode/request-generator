@@ -508,7 +508,7 @@ const PatientBox = props => {
     );
   };
 
-  const makeQuestionnaireTable = (columns, options, type, _patient) => {
+  const makeQuestionnaireTable = (columns, options, type) => {
     return (
       <TableContainer
         key={type}
@@ -670,12 +670,7 @@ const PatientBox = props => {
       )}
       {state.showQuestionnaires ? (
         <div className="patient-table-info">
-          {makeQuestionnaireTable(
-            questionnaireColumns,
-            state.responseOptions,
-            'questionnaire',
-            patient
-          )}
+          {makeQuestionnaireTable(questionnaireColumns, state.responseOptions, 'questionnaire')}
         </div>
       ) : (
         <span />

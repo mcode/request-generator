@@ -103,6 +103,13 @@ const TaskTab = props => {
     }));
   };
 
+  const patientListError = state.patientList instanceof Error;
+  const renderError = () => (
+    <span className="patient-error">
+      Encountered Error: Try Refreshing The Client <br /> {state.patientList.message}{' '}
+    </span>
+  );
+
   return (
     <Container maxWidth="lg">
       <Grid container spacing={2} padding={2}>
@@ -135,11 +142,10 @@ const TaskTab = props => {
               )}
             </AccordionSummary>
             <AccordionDetails>
-              {state.patientList.length > 0 && state.expanded && (
+              {state.expanded && (patientListError || state.patientList.length > 0) && (
                 <div>
                   <Box>
-                    {state.patientList instanceof Error ? (
-                      // eslint-disable-next-line no-undef -- Providing an error renderer would change this error path.
+                    {patientListError ? (
                       renderError()
                     ) : (
                       <PatientSearchBar
