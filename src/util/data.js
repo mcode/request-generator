@@ -203,6 +203,14 @@ const serviceEndpoints = {
 
 const medicationRequestToRemsAdmins = Object.freeze([
   {
+    rxnorm: 2119387,
+    display: 'SPRAVATO 28 MG NA SPRY',
+    endpoints: Object.entries(serviceEndpoints).map(([endpointType, path]) => ({
+      endpointType,
+      remsAdmin: `http://localhost:8090/${path}`
+    }))
+  },
+  {
     rxnorm: 2671075,
     display: 'Fabhalta 200 MG Oral Capsule',
     endpoints: Object.entries(serviceEndpoints).map(([endpointType, path]) => ({
