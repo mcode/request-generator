@@ -1,11 +1,10 @@
-import ReactDOM from 'react-dom';
+import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './components/App';
 import { SettingsProvider } from './containers/ContextProvider/SettingsProvider';
 
-ReactDOM.render(
+createRoot(document.getElementById('root')).render(
   <SettingsProvider>
     <App />
-  </SettingsProvider>,
-  document.getElementById('root')
+  </SettingsProvider>
 );
