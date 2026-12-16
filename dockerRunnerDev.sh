@@ -41,8 +41,8 @@ do
 
 done )  & CONTINUOUS_INSTALL_PID=$!
 
-# Start server process once initial build finishes  
-( npm run start | tee ./logs/runner.log ) & SERVER_PID=$!
+# Rebuild Vite's optimized dependencies on startup because node_modules persists across containers.
+( npm run start -- --force | tee ./logs/runner.log ) & SERVER_PID=$!
 
 # Handle application background process exiting
 wait $CONTINUOUS_INSTALL_PID $SERVER_PID
